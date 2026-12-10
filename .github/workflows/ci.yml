@@ -12,8 +12,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version: stable
       - name: gofmt
@@ -27,7 +27,7 @@ jobs:
       # started emitting once "stable" moved to 1.27 — bump deliberately,
       # not to @latest, when this happens again.
       - name: install staticcheck
-        run: go install honnef.co/go/tools/cmd/staticcheck@v0.8.1
+        run: go install honnef.co/go/tools/cmd/staticcheck@v0.8.2
       - name: staticcheck
         run: staticcheck ./...
       - name: build
